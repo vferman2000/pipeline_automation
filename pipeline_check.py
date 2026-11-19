@@ -21,8 +21,9 @@ print("Connect rate:", round(reached_connected / reached_outreach * 100), "perce
 print("Conversation rate:", round(reached_interview / reached_connected * 100), "percent")
 if reached_interview > 0:
     print("Thank-you rate:", round(reached_thanked / reached_interview * 100), "percent")
-
+print()
 # How far to 400 at Outreach or later, at 15 a lab.
+print("The goal is 400 connections")
 goal = 400
 if reached_outreach >= goal:
     print("You are at", goal, "or more.")
