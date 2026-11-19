@@ -81,6 +81,9 @@ with open(FILE, newline="") as f:
 holidays = get_holidays(2026)
 
 # Print Statements
+print()
+print("Today's date is",date.today())
+print()
 print("Contacts per stage:")
 for stage, number in counts.items():
     print(" ", stage, number)
