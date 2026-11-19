@@ -70,9 +70,12 @@ with open(FILE, newline="") as f:
         counts[stage] = counts.get(stage, 0) + 1
         # Due: in Outreach or Connected, 7 or more days since the last touch.
         if stage in ("Outreach", "Connected"):
-            days = (TODAY - date.fromisoformat(row["last_activity"].strip())).days
+            last_touch = date.fromisoformat(row["last_activity"].strip())
+            days = (TODAY - last_touch).days
             if days >= 7:
                 due.append((days, name, company, stage))
+            else:
+                not_due.append((last_touch, name, company, stage))
 
 # One call per run
 holidays = get_holidays(2026)
